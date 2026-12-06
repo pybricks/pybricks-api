@@ -1124,10 +1124,10 @@ class IMU:
     ) -> tuple[
         float,
         float,
-        float,
         tuple[float, float, float],
         tuple[float, float, float],
         tuple[float, float, float, float, float, float],
+        float,
     ]: ...
 
     def settings(self, *args):
@@ -1194,6 +1194,13 @@ class IMU:
                 The correct values can be
                 obtained using `hub.imu.acceleration(Axis.X, calibrated=False)`
                 and repeating it for all axes in both directions.
+
+        Returns:
+            If no arguments are given, a tuple with the current values in this
+            order: ``angular_velocity_threshold``, ``acceleration_threshold``,
+            ``angular_velocity_bias``, ``angular_velocity_scale``,
+            ``acceleration_correction``, ``heading_correction``. This is
+            not the same order as the arguments above.
         """
 
     def heading(self) -> float:
